@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:          #070708;
+    --panel:       #0d0d10;
+    --line:        rgba(244, 244, 242, 0.08);
+    --line-strong: rgba(244, 244, 242, 0.18);
+    --text-hi:     #f4f4f2;
+    --text-lo:     rgba(244, 244, 242, 0.60);
+    --text-ghost:  rgba(244, 244, 242, 0.34);
+    --volt:        #d8ff3d;
+    /* Per-car accent. Pages override this (see CarDetail). */
+    --car-accent:  #d8ff3d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-hi);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--volt);
+    color: #070708;
+  }
+}
+
+@layer components {
+  /* ── Display type: wide, loud, uppercase ── */
+  .display-type {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+
+  /* ── Telemetry label: small mono eyebrow ── */
+  .tele-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--text-ghost);
+  }
+
+  /* ── Panel: flat carbon surface with hairline border ── */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+
+  .panel-hover {
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .panel-hover:hover {
+    border-color: var(--line-strong);
+    background: #101014;
+  }
+
+  /* ── Corner brackets (telemetry frame) ── */
+  .frame-corners {
+    position: relative;
+  }
+  .frame-corners::before,
+  .frame-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--volt);
+    border-style: solid;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .frame-corners::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1.5px 0 0 1.5px;
+  }
+  .frame-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+  .frame-corners:hover::before,
+  .frame-corners:hover::after,
+  .frame-corners.frame-corners--on::before,
+  .frame-corners.frame-corners--on::after {
+    opacity: 1;
+  }
+
+  /* ── Buttons ── */
+  .btn-volt {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--volt);
+    color: #070708;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-stretch: 115%;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 14px 26px;
+    border: 1px solid var(--volt);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-volt:hover {
+    background: transparent;
+    color: var(--volt);
+    box-shadow: 0 0 24px rgba(216, 255, 61, 0.18);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--text-hi);
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-stretch: 115%;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 14px 26px;
+    border: 1px solid var(--line-strong);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--volt);
+    color: var(--volt);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── Fine dotted grid backdrop for scroll sections ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(244, 244, 242, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 244, 242, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ── Nav ── */
+.nav-bar {
+  background: rgba(7, 7, 8, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── Marquee strip ── */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+/* ── Scrollbars ── */
+.scrollbar-thin { scrollbar-width: thin; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(244, 244, 242, 0.14); }
+::-webkit-scrollbar-thumb:hover { background: rgba(216, 255, 61, 0.45); }
+
+/* ── 3D HTML labels (inside drei <Html>) ── */
+.part-label {
+  background: rgba(7, 7, 8, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--car-accent);
+  padding: 5px 12px;
+  color: var(--text-hi);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  pointer-events: none;
+}
+
+.part-label--active {
+  border-color: var(--car-accent);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.6), 0 0 16px rgba(216, 255, 61, 0.12);
+}
+
+.part-label__material {
+  display: block;
+  font-size: 9px;
+  color: var(--car-accent);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+.hover-tooltip {
+  background: rgba(7, 7, 8, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--car-accent);
+  padding: 7px 14px;
+  color: var(--text-hi);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Inter', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.hover-tooltip__sub {
+  display: block;
+  font-size: 10px;
+  color: var(--car-accent);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+/* ── Cinematic wipe overlay (route/car transitions) ── */
+.cinematic-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #070708;
+  pointer-events: none;
+}
