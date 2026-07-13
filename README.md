@@ -26,9 +26,12 @@ npm run preview    # serve the built dist/
 Asset and QA tooling (headless Chrome via `playwright-core`, uses your installed Google Chrome):
 
 ```bash
-npm run model -- <input.glb> <car-id> ["Attribution"]   # optimize + register a real car model
+npm run models:search                                   # rank CC-licensed Sketchfab models per car -> scripts/model-candidates.md
+SKETCHFAB_TOKEN=x npm run models:fetch -- --all         # download + optimize + register real models
+npm run model -- <input.glb> <car-id> ["Attribution"]   # manually optimize + register one model
 npm run photos                                          # self-host remote thumbnails into public/photos/
 npm run thumbs [-- --all | --ids a,b,c]                 # render garage cards into public/thumbs/
+npm run registry                                        # build the global make/model registry (NHTSA vPIC)
 node scripts/snap.mjs [--click "text"] [--scroll "#sel"] [routes...]  # visual smoke test -> .snaps/
 ```
 
@@ -42,6 +45,8 @@ node scripts/snap.mjs [--click "text"] [--scroll "#sel"] [routes...]  # visual s
 | `/car/:id` | The garage: full-screen 3D stage with HUD, teardown, spec sheet |
 | `/compare?a=<id>&b=<id>` | Twin 3D bays, performance duel, spec diff with winners |
 | `/collection` | Hearted machines with aggregate stats |
+| `/registry` | Every make and model on record (NHTSA vPIC), searchable |
+| `/registry/:make/:model` | Generated garage page for any registry car |
 
 Cars are deep-linkable. Arrow keys switch cars inside the garage; Escape reassembles a teardown; Cmd/Ctrl+K opens the command palette from anywhere.
 
@@ -117,6 +122,20 @@ Real exterior models have no engine internals, so when an ICE engine or gearbox 
 Current coverage: all 38 cars (22 self-hosted photos + 16 garage renders).
 
 Rebuild after either script so the updated manifest is bundled.
+
+## The registry (every car on record)
+
+The fleet is the curated tier; the registry is total coverage. `npm run registry`
+pulls every make on record from the free NHTSA vPIC API (12k+ makes), keeps the
+ones with model lists, and emits static chunks into `public/registry/`. The
+`/registry` route searches all of it ("ferrari 488", "lada", "peugeot"); any
+model opens a generated garage page with a deterministic paint colour and a
+placeholder silhouette. If a registry car matches a curated fleet car, the page
+links straight into its full garage. Promoting a registry car = adding it to
+`src/data/cars.ts` and running the model pipeline.
+
+Raw API responses cache in `.registry-cache/` (gitignored), so reruns are
+incremental.
 
 ## Known limitations
 

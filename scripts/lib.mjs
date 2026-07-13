@@ -4,15 +4,16 @@ import path from 'path';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** All 38 car ids with their thumbnail URLs, parsed from src/data/cars.ts. */
+/** All 38 cars (id, name, brand, year, thumbnail URL), parsed from src/data/cars.ts. */
 export function parseFleet() {
   const src = readFileSync(path.join(ROOT, 'src/data/cars.ts'), 'utf8');
   const carsSection = src.slice(src.indexOf('export const cars'));
   const fleet = [];
-  const entryRe = /^ {4}id: "([^"]+)",[\s\S]*?^ {4}thumbnail: "([^"]*)"/gm;
+  const entryRe =
+    /^ {4}id: "([^"]+)",\s*\n {4}name: "([^"]+)",\s*\n {4}brand: "([^"]+)",\s*\n {4}year: (\d+),[\s\S]*?^ {4}thumbnail: "([^"]*)"/gm;
   let m;
   while ((m = entryRe.exec(carsSection)) !== null) {
-    fleet.push({ id: m[1], thumbnail: m[2] });
+    fleet.push({ id: m[1], name: m[2], brand: m[3], year: Number(m[4]), thumbnail: m[5] });
   }
   return fleet;
 }

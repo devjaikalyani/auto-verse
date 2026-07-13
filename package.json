@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "photos": "node scripts/fetch-photos.mjs",
     "thumbs": "node scripts/render-thumbs.mjs",
-    "model": "node scripts/optimize-model.mjs"
+    "model": "node scripts/optimize-model.mjs",
+    "models:search": "node scripts/fetch-models.mjs",
+    "models:fetch": "node scripts/fetch-models.mjs",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.112.0",

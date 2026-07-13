@@ -473,7 +473,7 @@ const CarDetail: React.FC = () => {
           <GarageStage
             accent={accent}
             autoRotate={studio ? false : autoRotate && !exploded}
-            cameraPosition={studio ? [4.6, 1.5, -6.2] : undefined}
+            cameraPosition={studio ? [4.6, 1.5, 6.2] : undefined}
           >
             <CarModel key={car.id} carId={car.id} accent={accent} disableExplode={studio} />
           </GarageStage>

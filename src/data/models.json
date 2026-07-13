@@ -1,3 +1,147 @@
 {
-  "_comment": "Per-car real model overrides. Add an entry after running scripts/optimize-model.mjs on a curated (CC-licensed, downloadable) GLB. Example: \"ferrari-sf90\": { \"url\": \"/models/ferrari-sf90.glb\", \"attribution\": \"Model by AuthorName (CC-BY 4.0)\", \"rotationY\": 0, \"keepPaint\": false }"
+  "_comment": "Per-car real model overrides. Add an entry after running scripts/optimize-model.mjs on a curated (CC-licensed, downloadable) GLB. Example: \"ferrari-sf90\": { \"url\": \"/models/ferrari-sf90.glb\", \"attribution\": \"Model by AuthorName (CC-BY 4.0)\", \"rotationY\": 0, \"keepPaint\": false }",
+  "ferrari-sf90": {
+    "url": "/models/ferrari-sf90.glb",
+    "attribution": "\"2023 Ferrari SF90 XX Stradale\" by Ddiaz Design via Sketchfab (CC Attribution)"
+  },
+  "porsche-911-gt3": {
+    "url": "/models/porsche-911-gt3.glb",
+    "attribution": "\"Porsche 911 GT3\" by ChevroletSS via Sketchfab (CC Attribution)"
+  },
+  "lambo-revuelto": {
+    "url": "/models/lambo-revuelto.glb",
+    "attribution": "\"Free Lamborghini Revuelto\" by ALIEEEN via Sketchfab (CC Attribution)"
+  },
+  "bmw-m3": {
+    "url": "/models/bmw-m3.glb",
+    "attribution": "\"BMW m3 Competition Tourning [g81]\" by Black Snow via Sketchfab (CC Attribution)"
+  },
+  "tesla-model-s": {
+    "url": "/models/tesla-model-s.glb",
+    "attribution": "\"Tesla Model S Plaid\" by Valentun via Sketchfab (CC Attribution)"
+  },
+  "toyota-supra": {
+    "url": "/models/toyota-supra.glb",
+    "attribution": "\"Toyota GR Supra\" by thelightning via Sketchfab (CC Attribution)"
+  },
+  "ford-f150-lightning": {
+    "url": "/models/ford-f150-lightning.glb",
+    "attribution": "\"Ford F-150 Replica - Kerbal Space Program\" by pandoraskitten via Sketchfab (CC Attribution)"
+  },
+  "honda-civic-type-r": {
+    "url": "/models/honda-civic-type-r.glb",
+    "attribution": "\"Honda Civic Type R -98 (Free Asset)\" by tiedtke via Sketchfab (CC Attribution)"
+  },
+  "range-rover-sport": {
+    "url": "/models/range-rover-sport.glb",
+    "attribution": "\"2016 Custom Land Rover Range Rover Sport\" by K  E  N | 3DModels via Sketchfab (CC Attribution-ShareAlike)"
+  },
+  "hyundai-ioniq5-n": {
+    "url": "/models/hyundai-ioniq5-n.glb",
+    "attribution": "\"2024_hyundai_ioniq_5_n\" by teacherap123 via Sketchfab (CC Attribution)"
+  },
+  "mazda-mx5": {
+    "url": "/models/mazda-mx5.glb",
+    "attribution": "\"Mazda Miata mx-5\" by Black Snow via Sketchfab (CC Attribution)"
+  },
+  "dodge-challenger-hellcat": {
+    "url": "/models/dodge-challenger-hellcat.glb",
+    "attribution": "\"2018 Dodge Challenger SRT Hellcat\" by Emmanual Robinson, Jr. via Sketchfab (CC Attribution)"
+  },
+  "dodge-charger-hellcat": {
+    "url": "/models/dodge-charger-hellcat.glb",
+    "attribution": "\"Dodge Charger SRT Hellcat | High Quality\" by takeover via Sketchfab (CC Attribution)"
+  },
+  "ford-mustang-gt500": {
+    "url": "/models/ford-mustang-gt500.glb",
+    "attribution": "\"Ford Mustang Shelby GT500\" by Jiaxing via Sketchfab (CC Attribution)"
+  },
+  "chevrolet-corvette-z06": {
+    "url": "/models/chevrolet-corvette-z06.glb",
+    "attribution": "\"2023 Chevrolet Corvette C8 Z06 Z07 Perf Pack\" by Galaxy Car Showroom via Sketchfab (CC Attribution)"
+  },
+  "nissan-gtr": {
+    "url": "/models/nissan-gtr.glb",
+    "attribution": "\"Nissan Skyline R34 GT-R\" by Lexyc16 via Sketchfab (CC Attribution)"
+  },
+  "mitsubishi-evo-x": {
+    "url": "/models/mitsubishi-evo-x.glb",
+    "attribution": "\"Mitsubishi Lancer Evolution IX MR GSR (CT9A)\" by Mona x Supercars via Sketchfab (CC Attribution)"
+  },
+  "subaru-wrx-sti": {
+    "url": "/models/subaru-wrx-sti.glb",
+    "attribution": "\"Subaru Impreza WRX STi 2004 Custom\" by MAC ULT ARTS via Sketchfab (CC Attribution)"
+  },
+  "nissan-400z": {
+    "url": "/models/nissan-400z.glb",
+    "attribution": "\"2023 Nissan 400Z\" by No Limits via Sketchfab (CC Attribution)"
+  },
+  "acura-nsx-type-s": {
+    "url": "/models/acura-nsx-type-s.glb",
+    "attribution": "\"Custom 2022 Acura NSX Type-S Widebody\" by Jumping Jax via Sketchfab (CC Attribution)"
+  },
+  "aston-martin-vantage": {
+    "url": "/models/aston-martin-vantage.glb",
+    "attribution": "\"Aston Martin Vantage Roadster | www.vecarz.com\" by vecarz via Sketchfab (CC Attribution)"
+  },
+  "mercedes-amg-gt63": {
+    "url": "/models/mercedes-amg-gt63.glb",
+    "attribution": "\"Mercedes Amg Gt Bs Safety Car\" by DR1KING100K via Sketchfab (CC Attribution)"
+  },
+  "jaguar-ftype-svr": {
+    "url": "/models/jaguar-ftype-svr.glb",
+    "attribution": "\"2018 Jaguar F-Type SVR\" by DisneyCars via Sketchfab (CC Attribution)"
+  },
+  "alfa-giulia-qv": {
+    "url": "/models/alfa-giulia-qv.glb",
+    "attribution": "\"Alfa Romeo Giulia Quadrifoglio\" by ijiklvn via Sketchfab (CC Attribution)"
+  },
+  "bmw-m4": {
+    "url": "/models/bmw-m4.glb",
+    "attribution": "\"2021 BMW M4 Competition\" by Ricy via Sketchfab (CC Attribution)"
+  },
+  "mclaren-570s": {
+    "url": "/models/mclaren-570s.glb",
+    "attribution": "\"2018 McLaren 570S Spider\" by Ddiaz Design via Sketchfab (CC Attribution)"
+  },
+  "mclaren-p1": {
+    "url": "/models/mclaren-p1.glb",
+    "attribution": "\"Mclaren P1 | www.vecarz.com\" by vecarz via Sketchfab (CC Attribution)"
+  },
+  "mclaren-720s": {
+    "url": "/models/mclaren-720s.glb",
+    "attribution": "\"McLaren 720s Spider\" by Mpgs.studio3DModels via Sketchfab (CC Attribution)"
+  },
+  "mclaren-senna": {
+    "url": "/models/mclaren-senna.glb",
+    "attribution": "\"McLaren Senna Free\" by Black Snow via Sketchfab (CC Attribution)"
+  },
+  "ferrari-488-pista": {
+    "url": "/models/ferrari-488-pista.glb",
+    "attribution": "\"Ferrari 488 Pista Widebody\" by Dev365TH via Sketchfab (CC Attribution)"
+  },
+  "lamborghini-huracan-sto": {
+    "url": "/models/lamborghini-huracan-sto.glb",
+    "attribution": "\"Lamborghini Huracan Twin Turbo [LOST]\" by Black Snow via Sketchfab (CC Attribution)"
+  },
+  "pagani-huayra-bc": {
+    "url": "/models/pagani-huayra-bc.glb",
+    "attribution": "\"Pagani Huayra BC\" by Mona x Supercars via Sketchfab (CC Attribution)"
+  },
+  "bugatti-chiron": {
+    "url": "/models/bugatti-chiron.glb",
+    "attribution": "\"Bugatti Chiron Super Sport 300+\" by kevin (ケビン) via Sketchfab (CC Attribution)"
+  },
+  "koenigsegg-agera-rs": {
+    "url": "/models/koenigsegg-agera-rs.glb",
+    "attribution": "\"Koenigsegg Agera RS\" by RongstadJ via Sketchfab (CC Attribution)"
+  },
+  "koenigsegg-regera": {
+    "url": "/models/koenigsegg-regera.glb",
+    "attribution": "\"Koenigsegg One Pro\" by Allay Design via Sketchfab (CC Attribution)"
+  },
+  "rimac-nevera": {
+    "url": "/models/rimac-nevera.glb",
+    "attribution": "\"2020 | Rimac Nevera\" by kevin (ケビン) via Sketchfab (CC Attribution)"
+  }
 }

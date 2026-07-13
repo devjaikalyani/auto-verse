@@ -3,10 +3,12 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { AnimatePresence } from 'framer-motion';
 import Shell from './components/layout/Shell';
 
-const Landing    = lazy(() => import('./pages/Landing'));
-const CarDetail  = lazy(() => import('./pages/CarDetail'));
-const Compare    = lazy(() => import('./pages/Compare'));
-const Collection = lazy(() => import('./pages/Collection'));
+const Landing     = lazy(() => import('./pages/Landing'));
+const CarDetail   = lazy(() => import('./pages/CarDetail'));
+const Compare     = lazy(() => import('./pages/Compare'));
+const Collection  = lazy(() => import('./pages/Collection'));
+const Registry    = lazy(() => import('./pages/Registry'));
+const RegistryCar = lazy(() => import('./pages/RegistryCar'));
 
 const RouteLoader = () => (
   <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 bg-carbon-950">
@@ -25,6 +27,8 @@ function AnimatedRoutes() {
           <Route path="/car/:id" element={<CarDetail />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/collection" element={<Collection />} />
+          <Route path="/registry" element={<Registry />} />
+          <Route path="/registry/:makeSlug/:modelSlug" element={<RegistryCar />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

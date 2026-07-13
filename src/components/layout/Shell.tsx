@@ -6,6 +6,7 @@ import CommandPalette from '../ui/CommandPalette';
 
 const NAV_LINKS = [
   { to: '/', label: 'Fleet' },
+  { to: '/registry', label: 'Registry' },
   { to: '/compare', label: 'Compare' },
   { to: '/collection', label: 'Collection' },
 ];
@@ -28,7 +29,9 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {/* Links */}
         <div className="flex items-center gap-1 ml-2 md:ml-8">
           {NAV_LINKS.map(({ to, label }) => {
-            const active = to === '/' ? pathname === '/' || pathname.startsWith('/car') : pathname === to;
+            const active = to === '/'
+              ? pathname === '/' || pathname.startsWith('/car')
+              : pathname === to || pathname.startsWith(`${to}/`);
             return (
               <NavLink
                 key={to}

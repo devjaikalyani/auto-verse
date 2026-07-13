@@ -17,3 +17,4 @@ tsconfig.tsbuildinfo
 
 # Reference material (remove this line if you want the goal video tracked)
 *.mp4
+.registry-cache/
